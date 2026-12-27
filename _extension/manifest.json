@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "RefApp",
+  "short_name": "RefApp",
+  "version": "0.4.0",
+  "description": "RefApp для pictografica.ru — снимает элемент, область, видимую область или всю страницу — с кадрированием или автонарезкой длинной страницы на части — и сохраняет PNG и JSON с метаданными в папку inbox выбранного проекта.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "RefApp — снимки для референсов",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "pick-element": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Снять выбранный элемент"
+    },
+    "capture-viewport": {
+      "description": "Снять видимую область (клавишу можно назначить в chrome://extensions/shortcuts)"
+    },
+    "capture-region": {
+      "suggested_key": {
+        "default": "Alt+Shift+A",
+        "mac": "Command+Shift+U"
+      },
+      "description": "Снять выделенную область"
+    },
+    "capture-fullpage": {
+      "suggested_key": {
+        "default": "Alt+Shift+F",
+        "mac": "Command+Shift+F"
+      },
+      "description": "Снять всю страницу (со склейкой прокрутки)"
+    },
+    "capture-sliced": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Command+Shift+K"
+      },
+      "description": "Снять всю страницу и разрезать на части"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кадрирование снимка — RefApp</title>
+  <link rel="stylesheet" href="crop.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-info">
+      <div class="title">Кадрирование снимка</div>
+      <div class="sub" id="file-name">—</div>
+    </div>
+    <div class="topbar-controls">
+      <span id="sel-size" class="size-badge" title="Размер выделенного фрагмента в пикселях">—</span>
+      <div class="zoom" role="group" aria-label="Масштаб">
+        <button id="zoom-out" class="tool-btn" type="button" title="Уменьшить" aria-label="Уменьшить">−</button>
+        <button id="zoom-fit" class="tool-btn" type="button" title="Показать весь снимок" aria-label="Показать весь снимок">Весь</button>
+        <button id="zoom-in" class="tool-btn" type="button" title="Увеличить" aria-label="Увеличить">+</button>
+      </div>
+      <div class="topbar-actions">
+        <button id="reset-sel" class="btn" type="button" title="Сбросить рамку на весь снимок">Вся рамка</button>
+        <button id="keep-full" class="btn" type="button" title="Полный снимок уже сохранён в inbox — закрыть редактор">Оставить всю страницу</button>
+        <button id="save-crop" class="btn primary" type="button">Сохранить фрагмент</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace" hidden>
+    <div id="stage" class="stage">
+      <img id="shot" alt="Снимок страницы" draggable="false">
+      <div id="shade-top" class="shade"></div>
+      <div id="shade-bottom" class="shade"></div>
+      <div id="shade-left" class="shade"></div>
+      <div id="shade-right" class="shade"></div>
+      <div id="selection" class="selection" aria-label="Выделенная область">
+        <span class="handle" data-handle="nw"></span>
+        <span class="handle" data-handle="n"></span>
+        <span class="handle" data-handle="ne"></span>
+        <span class="handle" data-handle="e"></span>
+        <span class="handle" data-handle="se"></span>
+        <span class="handle" data-handle="s"></span>
+        <span class="handle" data-handle="sw"></span>
+        <span class="handle" data-handle="w"></span>
+      </div>
+    </div>
+  </main>
+
+  <div id="state" class="state">
+    <p id="state-text" class="state-text">Загрузка снимка…</p>
+    <button id="state-btn" class="btn primary" type="button" hidden></button>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <script src="storage.js"></script>
+  <script src="crop.js"></script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RefApp — папка для референсов</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #2d2d2d;
+      --text: #fcfcfc;
+      --muted: rgba(252, 252, 252, 0.55);
+      --chip: rgba(255, 255, 255, 0.08);
+      --chip-hover: rgba(255, 255, 255, 0.14);
+      --control-bg: rgba(0, 0, 0, 0.19);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; padding: 0; }
+    html { scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 5px; }
+    body {
+      padding: 40px 20px 56px;
+      font: 14px/1.55 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 680; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 22px; color: rgba(252, 252, 252, 0.72); }
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .row { display: flex; gap: 10px; padding: 6px 0; font-size: 14px; }
+    .row .label { flex: none; width: 112px; color: var(--muted); }
+    .row .value { font-weight: 500; word-break: break-word; }
+    .value.ok { color: rgba(252, 252, 252, 0.9); }
+    .value.warn { color: rgba(252, 252, 252, 0.62); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--chip);
+      color: var(--text);
+      font: inherit;
+      font-weight: 550;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.08s ease;
+    }
+    button:hover { background: var(--chip-hover); color: rgba(252, 252, 252, 0.8); }
+    button:active { transform: scale(0.99); }
+    button.primary { background: #fcfcfc; color: #111111; font-weight: 600; }
+    button.primary:hover { background: #ffffff; color: rgba(17, 17, 17, 0.8); }
+    button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.35); outline-offset: 2px; }
+    button[hidden] { display: none; }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: var(--control-bg);
+      color: rgba(252, 252, 252, 0.9);
+    }
+    h2 { margin: 0 0 10px; font-size: 16px; font-weight: 650; }
+    ul { margin: 0; padding-left: 20px; color: rgba(252, 252, 252, 0.82); }
+    li { margin: 6px 0; }
+    strong { color: #fcfcfc; font-weight: 600; }
+    code {
+      font: 12.5px/1.4 ui-monospace, Consolas, monospace;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: rgba(252, 252, 252, 0.92);
+    }
+    .note { color: var(--muted); font-size: 13px; margin-top: 12px; }
+    .snippet {
+      margin-top: 14px;
+      background: var(--control-bg);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .snippet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 12px 0;
+    }
+    .snippet-title { font-size: 13px; color: rgba(252, 252, 252, 0.78); }
+    .snippet pre {
+      margin: 0;
+      padding: 10px 12px 12px;
+      overflow-x: auto;
+      font: 12.5px/1.5 ui-monospace, Consolas, monospace;
+      color: rgba(252, 252, 252, 0.92);
+    }
+    .snippet pre code { background: none; padding: 0; border-radius: 0; }
+    .copy-btn { padding: 6px 12px; font-size: 12.5px; border-radius: 8px; }
+    details.more-clients { margin-top: 14px; }
+    details.more-clients summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--chip);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 550;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    details.more-clients summary::-webkit-details-marker { display: none; }
+    details.more-clients summary::marker { content: ''; }
+    details.more-clients summary:hover { background: var(--chip-hover); color: rgba(252, 252, 252, 0.8); }
+    details.more-clients summary:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.35); outline-offset: 2px; }
+    details.more-clients summary:active { transform: scale(0.99); }
+    .details-chevron {
+      flex: none;
+      display: inline-flex;
+      color: rgba(252, 252, 252, 0.78);
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .details-chevron svg { display: block; }
+    details.more-clients summary:hover .details-chevron { color: rgba(252, 252, 252, 0.8); }
+    details.more-clients[open] summary .details-chevron { transform: rotate(180deg); }
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: rgba(252, 252, 252, 0.92);
+    }
+    .check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 1px 0 0;
+      flex: none;
+      accent-color: #fcfcfc;
+      cursor: pointer;
+    }
+    .check input[type="checkbox"]:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.35); outline-offset: 2px; border-radius: 4px; }
+    .footer {
+      margin: 4px 0 0;
+      text-align: center;
+      font-size: 13px;
+    }
+    .footer a {
+      color: rgba(252, 252, 252, 0.78);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .footer a:hover { color: rgba(252, 252, 252, 0.62); }
+    .footer a:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.35); outline-offset: 2px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>RefApp — папка для референсов</h1>
+    <p class="lead">
+      Выберите папку проекта — например, папку <code>RefApp</code> в «Документах». Расширение создаст внутри
+      подпапку <code>inbox</code> и будет складывать туда снимки (PNG) вместе с метаданными (JSON).
+      Если выбрать саму папку <code>inbox</code>, снимки будут сохраняться прямо в неё, без вложенной папки.
+    </p>
+
+    <div class="card">
+      <div class="row"><span class="label">Папка</span><span class="value" id="folder-name">не выбрана</span></div>
+      <div class="row"><span class="label">Доступ</span><span class="value" id="access-state">—</span></div>
+      <div class="actions">
+        <button id="choose" class="primary">Выбрать папку</button>
+        <button id="confirm" hidden>Подтвердить доступ</button>
+      </div>
+      <div id="msg" class="msg" hidden></div>
+      <p class="note">
+        Chrome спросит разрешение на запись в выбранную папку. После перезапуска браузера доступ
+        может понадобиться подтвердить ещё раз — тогда здесь появится кнопка «Подтвердить доступ».
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>База референсов</h2>
+      <p class="note">
+        Экспорт собирает один ZIP со всеми тегами: папки с изображениями, их JSON-описания и
+        <code>tag.json</code>. Папка <code>inbox</code> в архив не попадает. Импорт переносит теги
+        из такого архива в выбранную выше папку: отсутствующие теги создаются, существующие
+        пополняются, а совпадающие имена файлов получают суффикс <code>-2</code>, <code>-3</code>…
+        После импорта обнови вкладку галереи.
+      </p>
+      <div class="actions">
+        <button id="export-db" class="primary">Экспортировать базу</button>
+        <button id="import-db">Импортировать архив</button>
+      </div>
+      <input id="import-file" type="file" accept=".zip,application/zip" hidden>
+      <div id="db-msg" class="msg" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>Съёмка элемента</h2>
+      <label class="check">
+        <input type="checkbox" id="save-styles">
+        <span>Сохранять ключевые стили элемента в JSON</span>
+      </label>
+      <p class="note">
+        Действует для режима <strong>«Снять элемент»</strong> (<code>Alt+Shift+S</code>): в
+        метаданные снимка добавится блок <code>style</code> с вычисленными свойствами — шрифт
+        (семейство, размер, насыщенность, межстрочный интервал), цвет текста и фона, отступы,
+        радиус скругления, <code>display</code> / <code>flex-direction</code> /
+        <code>grid-template-columns</code> и <code>gap</code>. Разметка (HTML) и полный CSS не
+        сохраняются. По умолчанию выключено, чтобы JSON оставался компактным. Стили видны в окне
+        просмотра галереи и передаются ИИ-клиенту через MCP в ответе <code>get_ref</code>.
+      </p>
+      <div id="styles-msg" class="msg" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>MCP-доступ</h2>
+      <p class="note">
+        Локальный MCP-сервер из папки <code>_mcp</code> даёт ИИ-клиентам на этом компьютере
+        (Codex, Claude Desktop, LM Studio, Cursor и другим с поддержкой MCP) доступ к библиотеке референсов
+        <strong>только на чтение</strong>: поиск по метаданным и получение картинок. Сервер
+        запускает сам клиент, он не открывает портов и ничего не отправляет в сеть, а библиотеку
+        не изменяет. Расширение его не запускает и настройки клиентов не правит — здесь только
+        готовые фрагменты: скопируйте нужный в файл настроек клиента и перезапустите его.
+        Пути ниже указаны для примера (библиотека в <code>C:\RefApp</code>) — если она лежит
+        в другом месте, поправьте путь к <code>server.js</code>.
+      </p>
+
+      <div class="snippet">
+        <div class="snippet-head">
+          <span class="snippet-title">Codex — <code>%USERPROFILE%\.codex\config.toml</code></span>
+          <button type="button" class="copy-btn" data-copy="snippet-codex">Копировать</button>
+        </div>
+        <pre id="snippet-codex"><code>[mcp_servers.refapp]
+command = 'C:\Program Files\nodejs\node.exe'
+args = ['C:\RefApp\_mcp\server.js']
+startup_timeout_sec = 15
+</code></pre>
+      </div>
+
+      <div class="snippet">
+        <div class="snippet-head">
+          <span class="snippet-title">Claude Desktop — <code>%APPDATA%\Claude\claude_desktop_config.json</code></span>
+          <button type="button" class="copy-btn" data-copy="snippet-claude">Копировать</button>
+        </div>
+        <pre id="snippet-claude"><code>{
+  "mcpServers": {
+    "refapp": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\RefApp\\_mcp\\server.js"]
+    }
+  }
+}
+</code></pre>
+      </div>
+
+      <details class="more-clients">
+        <summary>
+          <span>Ещё клиенты: LM Studio, Cursor, VS Code, Windsurf, Cline, Gemini CLI, Claude Code</span>
+          <span class="details-chevron" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+          </span>
+        </summary>
+
+        <div class="snippet">
+          <div class="snippet-head">
+            <span class="snippet-title">LM Studio — <code>%USERPROFILE%\.lmstudio\mcp.json</code></span>
+            <button type="button" class="copy-btn" data-copy="snippet-lmstudio">Копировать</button>
+          </div>
+          <pre id="snippet-lmstudio"><code>{
+  "mcpServers": {
+    "refapp": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\RefApp\\_mcp\\server.js"]
+    }
+  }
+}
+</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head">
+            <span class="snippet-title">Cursor — <code>%USERPROFILE%\.cursor\mcp.json</code> (или <code>.cursor\mcp.json</code> в проекте)</span>
+            <button type="button" class="copy-btn" data-copy="snippet-cursor">Копировать</button>
+          </div>
+          <pre id="snippet-cursor"><code>{
+  "mcpServers": {
+    "refapp": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\RefApp\\_mcp\\server.js"]
+    }
+  }
+}
+</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head">
+            <span class="snippet-title">VS Code (GitHub Copilot) — <code>%USERPROFILE%\.copilot\mcp-config.json</code> или <code>.mcp.json</code> в корне проекта</span>
+            <button type="button" class="copy-btn" data-copy="snippet-vscode">Копировать</button>
+          </div>
+          <pre id="snippet-vscode"><code>{
+  "mcpServers": {
+    "refapp": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\RefApp\\_mcp\\server.js"]
+    }
+  }
+}
+</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head">
+            <span class="snippet-title">Windsurf — <code>%USERPROFILE%\.codeium\windsurf\mcp_config.json</code></span>
+            <button type="button" class="copy-btn" data-copy="snippet-windsurf">Копировать</button>
+          </div>
+          <pre id="snippet-windsurf"><code>{
+  "mcpServers": {
+    "refapp": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\RefApp\\_mcp\\server.js"]
+    }
+  }
+}
+</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head">
+            <span class="snippet-title">Cline (VS Code) — <code>%APPDATA%\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json</code></span>
+            <button type="button" class="copy-btn" data-copy="snippet-cline">Копировать</button>
+          </div>
+          <pre id="snippet-cline"><code>{
+  "mcpServers": {
+    "refapp": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\RefApp\\_mcp\\server.js"]
+    }
+  }
+}
+</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head">
+            <span class="snippet-title">Gemini CLI — <code>%USERPROFILE%\.gemini\settings.json</code></span>
+            <button type="button" class="copy-btn" data-copy="snippet-gemini">Копировать</button>
+          </div>
+          <pre id="snippet-gemini"><code>{
+  "mcpServers": {
+    "refapp": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\RefApp\\_mcp\\server.js"]
+    }
+  }
+}
+</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head">
+            <span class="snippet-title">Claude Code (CLI) — выполнить в терминале</span>
+            <button type="button" class="copy-btn" data-copy="snippet-claudecode">Копировать</button>
+          </div>
+          <pre id="snippet-claudecode"><code>claude mcp add refapp -- "C:\Program Files\nodejs\node.exe" "C:\RefApp\_mcp\server.js"
+</code></pre>
+        </div>
+      </details>
+
+      <p class="note">
+        Если конфиг Claude Desktop уже существует и в нём есть другие серверы — добавьте только
+        объект <code>"refapp": { … }</code> в его <code>"mcpServers"</code>, не заменяя
+        остальное. Для Codex блок добавляется в конец <code>config.toml</code>. Для остальных клиентов
+        из списка выше действует то же правило: если их файл конфигурации уже существует — добавьте
+        только запись <code>refapp</code>, не заменяя другие серверы. В LM Studio файл
+        <code>mcp.json</code> можно открыть прямо в приложении: вкладка Program → Edit mcp.json.
+        После правки перезапустите клиент. Подробнее — в
+        <code>_mcp\instrukciya-mcp-dostup.md</code>. Проверено пока только на Codex;
+        если другой клиент не заработал — см. <code>_mcp\testirovanie-i-dorabotka.md</code>.
+      </p>
+      <div id="mcp-msg" class="msg" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>Как снимать</h2>
+      <ul>
+        <li>Кнопка расширения на панели Chrome → «Снять элемент», «Снять область», «Снять видимую область», «Снять всю страницу» или «Снять и разрезать».</li>
+        <li>
+          Или горячие клавиши: <code>Alt+Shift+S</code> — выбрать элемент (наведи и кликни),
+          <code>Alt+Shift+A</code> — выделенная область, <code>Alt+Shift+F</code> — вся страница,
+          <code>Alt+Shift+D</code> — вся страница с автонарезкой на части.
+          <code>Esc</code> — отмена выбора.
+        </li>
+        <li>
+          В режиме выбора: колесо мыши или <code>↑</code> / <code>↓</code> — подняться к
+          родительскому блоку (например, целой карточке) или вернуться к вложенному элементу,
+          <code>Enter</code> — снять выбранное.
+        </li>
+        <li>
+          <strong>«Снять область»</strong> или <code>Alt+Shift+A</code>: зажми кнопку мыши и протяни
+          рамку — сохранится только выделенный прямоугольник (удобно, когда нужная часть находится
+          внутри большой картинки). <code>Esc</code> — отмена.
+        </li>
+        <li>
+          <strong>«Снять всю страницу»</strong> или <code>Alt+Shift+F</code>: страница прокручивается
+          и склеивается в один длинный PNG целиком, а не только видимая область. После съёмки вкладка
+          возвращается на прежнее место прокрутки, а полный снимок сохраняется в <code>inbox</code>.
+          Пока идёт съёмка, не переключай вкладку — значок расширения показывает прогресс в процентах.
+        </li>
+        <li>
+          Сразу после съёмки всей страницы открывается вкладка <strong>кадрирования</strong>: вокруг
+          выделения затемнено, рамка пунктирная, её можно тянуть за углы и стороны, а внутри рамки —
+          перетаскивать выделение. Кнопка «Сохранить фрагмент» кладёт обрезанную часть в <code>inbox</code>
+          как <code>…_fullpage_crop.png</code> с парным <code>.json</code> и закрывает вкладку кадрирования;
+          полный снимок остаётся в <code>inbox</code>. Колесо мыши с <code>Ctrl</code> — масштаб.
+        </li>
+        <li>
+          <strong>«Снять и разрезать»</strong> или <code>Alt+Shift+D</code>: снимает всю страницу и
+          автоматически режет её на части. Границы ищутся по пустым однотонным горизонтальным полосам
+          без контента; если контент идёт без таких полос дольше 1500 px, кусок делится принудительно
+          на примерно равные части. Каждая часть сохраняется отдельным PNG + JSON:
+          <code>…_part-01.png</code>, <code>…_part-02.png</code> и т. д. (в JSON — номер части,
+          координаты и высота куска, размеры всей страницы). Полный снимок при этом не создаётся,
+          вкладка кадрирования не открывается.
+        </li>
+        <li>
+          Каждый снимок попадает в <code>inbox</code> как
+          <code>ГГГГММДД-ЧЧММСС_сайт_element.png</code> (или <code>viewport.png</code>,
+          <code>region.png</code>, <code>fullpage.png</code>, <code>fullpage_crop.png</code>,
+          <code>part-01.png</code>) и парный <code>.json</code> с URL, заголовком, селектором и размерами.
+        </li>
+        <li>
+          <strong>Съёмка открытых меню и выпадающих списков.</strong> Если нажать кнопку на панели
+          Chrome, окно расширения забирает фокус и меню на странице может закрыться. Поэтому: либо
+          запускай съёмку горячей клавишей (страница не теряет фокус), либо выбери в окне расширения
+          «Задержка (для меню)» — 3 или 5 секунд: окно сразу закроется, покажется обратный отсчёт на
+          значке, а ты успеешь снова открыть меню. «Снять элемент» и «Снять область» не закрывают
+          меню и не прокручивают страницу, если выбранный блок уже виден целиком.
+        </li>
+        <li>
+          Дальше снимки разбираются вручную: из <code>inbox</code> — в тематические
+          папки-теги (в галерее: «…» → «Редактировать» → «Папка (тег)»).
+        </li>
+      </ul>
+      <p class="note">
+        На служебных страницах Chrome (<code>chrome://…</code>, Chrome Web Store) снимки не
+        делаются. Для страниц <code>file://</code> нужно дополнительно включить доступ к файлам в
+        настройках расширения.
+      </p>
+      <div class="actions">
+        <button id="shortcuts">Настроить горячие клавиши</button>
+      </div>
+      <p class="note">
+        Chrome разрешает автоматически назначить не больше четырёх горячих клавиш, поэтому у команды
+        «Снять видимую область» клавиша по умолчанию не задаётся (кнопка в окне расширения работает).
+        Если новая команда (например, «Снять и разрезать») осталась без клавиши или клавиша уже
+        занята — нажми кнопку выше и задай нужные клавиши вручную на странице
+        <code>chrome://extensions/shortcuts</code>. В окне расширения показываются реально назначенные
+        клавиши.
+      </p>
+    </div>
+
+    <p class="footer">
+      <a href="https://pictografica.ru/" target="_blank" rel="noopener">pictografica.ru</a>
+    </p>
+  </div>
+  <script src="storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
